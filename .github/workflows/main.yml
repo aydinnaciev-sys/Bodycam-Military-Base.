@@ -1,0 +1,23 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check project
+        run: |
+          echo "Checking Unity project..."
+          find . -maxdepth 3 -type f | head -100
+          if [ ! -d "Assets" ] || [ ! -d "ProjectSettings" ]; then
+            echo "Unity project is incomplete!"
+            exit 1
+          fi
+
+      - name: Build APK
+        run: echo "Unity Editor and Android Build Support are required"
